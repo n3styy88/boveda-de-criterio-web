@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Mapa Patrimonial & Plan 2027 — Bóveda de Criterio</title>
+<meta name="description" content="Descarga GRATIS El Mapa Patrimonial, el Plan Financiero 2027 y la Plantilla Excel Universal de las 3 Bóvedas (bimoneda USD + tu moneda local). Sin registro ni almacenamiento de datos.">
+<style>
+  :root {
+    --obsidian: #0E1014;
+    --obsidian-2: #171B24;
+    --parchment: #FAF7F2;
+    --white: #FFFFFF;
+    --ink: #161A22;
+    --muted: #525B6B;
+    --gold: #C8923B;
+    --gold-bright: #E5BC73;
+    --border-light: #E6DFD1;
+    --border-dark: rgba(229, 188, 115, 0.28);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--parchment);
+    color: var(--ink);
+    line-height: 1.62;
+  }
+
+  /* HERO EN OBSIDIANA Y ORO (Ancla de marca al llegar de YouTube/TikTok/IG) */
+  .hero-band {
+    background: radial-gradient(circle at top center, #1C2230 0%, var(--obsidian) 68%);
+    color: #F5EFE6;
+    border-bottom: 3px solid var(--gold-bright);
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+  .topbar {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
+    padding: 20px 0 16px; border-bottom: 1px solid var(--border-dark);
+  }
+  .brand { font-family: Consolas, monospace; letter-spacing: 2.2px; color: var(--gold-bright); font-size: 0.9rem; font-weight: 700; }
+  .socials a { color: #C2CAD6; text-decoration: none; font-size: 0.86rem; margin-left: 16px; font-weight: 500; }
+  .socials a:hover { color: var(--gold-bright); }
+
+  .hero { text-align: center; padding: 44px 0 48px; }
+  .badge {
+    display: inline-block; font-family: Consolas, monospace; font-size: 0.76rem;
+    letter-spacing: 1.8px; color: var(--gold-bright); border: 1px solid var(--border-dark);
+    background: rgba(229,188,115,0.08); padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; text-transform: uppercase;
+  }
+  h1 {
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: clamp(1.95rem, 4.6vw, 3rem); line-height: 1.15; margin-bottom: 14px; color: #F5EFE6;
+  }
+  h1 span { color: var(--gold-bright); }
+  .lead { color: #C4CBD6; font-size: 1.06rem; max-width: 680px; margin: 0 auto; }
+
+  /* CUERPO EDITORIAL CLARO (Máxima legibilidad en celular y escritorio) */
+  main { padding: 38px 0 56px; }
+  .card {
+    background: var(--white); border: 1px solid var(--border-light); border-radius: 14px;
+    padding: 28px; margin-bottom: 26px; box-shadow: 0 8px 26px rgba(14, 16, 20, 0.05);
+  }
+  .card.featured {
+    border: 2px solid var(--gold);
+    box-shadow: 0 14px 36px rgba(14, 16, 20, 0.09);
+  }
+  .section-kicker {
+    font-family: Consolas, monospace; font-size: 0.78rem; letter-spacing: 1.8px;
+    color: #9A6B21; font-weight: 700; text-transform: uppercase; margin-bottom: 6px;
+  }
+  h2 { font-family: Georgia, serif; font-size: 1.65rem; color: var(--obsidian); margin-bottom: 8px; }
+  .muted { color: var(--muted); }
+
+  .free-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 16px; margin-top: 18px; }
+  .free-box {
+    background: var(--parchment); border: 1px solid var(--border-light); border-top: 4px solid var(--gold);
+    border-radius: 11px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+  }
+  .free-box h3 { font-family: Georgia, serif; font-size: 1.12rem; color: var(--obsidian); margin-bottom: 5px; }
+  .free-box p { font-size: 0.9rem; color: var(--muted); }
+  .tag-new {
+    display: inline-block; background: var(--obsidian); color: var(--gold-bright);
+    font-family: Consolas, monospace; font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; margin-bottom: 6px;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 22px; border-radius: 10px; font-weight: 700; font-size: 0.97rem;
+    text-decoration: none; cursor: pointer; border: none; transition: transform .15s ease, opacity .15s ease;
+  }
+  .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+  .btn-gold { background: linear-gradient(135deg, #D9A652 0%, #B47E2C 100%); color: #0E1014; }
+  .btn-dark { background: var(--obsidian); color: #F5EFE6; }
+  .btn-block { width: 100%; }
+
+  .grid-items { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 20px 0; }
+  .item {
+    background: var(--parchment); border: 1px solid var(--border-light);
+    border-left: 4px solid var(--gold); border-radius: 10px; padding: 15px;
+  }
+  .item h3 { font-family: Georgia, serif; font-size: 1.02rem; margin-bottom: 5px; color: var(--obsidian); }
+  .item p { font-size: 0.88rem; color: var(--muted); }
+
+  .univ-strip {
+    background: #F4EFE4; border: 1px dashed var(--gold); border-radius: 9px;
+    padding: 12px 15px; font-size: 0.9rem; color: #3D3220; margin: 14px 0 18px;
+  }
+
+  .price-box {
+    display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px;
+    margin: 18px 0 16px; padding-top: 16px; border-top: 1px solid var(--border-light);
+  }
+  .price-old { text-decoration: line-through; color: #8A93A2; font-size: 1.12rem; }
+  .price-now { font-family: Georgia, serif; font-size: 2.3rem; font-weight: 700; color: var(--obsidian); }
+  .price-note { font-size: 0.87rem; color: var(--muted); }
+
+  .region-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 10px; }
+  .rtab {
+    background: var(--parchment); border: 1px solid var(--border-light); color: var(--ink);
+    padding: 8px 14px; border-radius: 8px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+  }
+  .rtab.active { background: var(--obsidian); color: var(--gold-bright); border-color: var(--obsidian); }
+
+  .pay-methods { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 18px; }
+  .pay-pill {
+    background: var(--white); border: 1.5px solid #D5CEC0; color: var(--ink);
+    padding: 9px 14px; border-radius: 8px; font-size: 0.89rem; cursor: pointer; font-weight: 600;
+  }
+  .pay-pill.active { background: #FDF7EB; border-color: var(--gold); color: #7C5214; }
+
+  .guarantee { margin-top: 14px; font-size: 0.87rem; color: var(--muted); text-align: center; }
+  .guarantee strong { color: var(--obsidian); }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-top: 14px; }
+  .step { background: var(--parchment); border: 1px solid var(--border-light); padding: 14px; border-radius: 10px; font-size: 0.89rem; }
+  .step strong { color: #8C5E18; display: block; margin-bottom: 4px; font-family: Consolas, monospace; }
+
+  footer {
+    background: var(--obsidian); color: #A6AEBC; padding: 28px 0; font-size: 0.8rem; line-height: 1.65;
+  }
+  footer strong { color: #F5EFE6; }
+
+  /* BLOQUE APP VIVA + COMBO ESTRELLA */
+  .card-dark {
+    background: linear-gradient(155deg, #131722 0%, #0E1014 100%);
+    color: #F5EFE6;
+    border: 1.5px solid rgba(212,163,89,0.55);
+    box-shadow: 0 18px 44px rgba(14,16,20,0.16);
+  }
+  .card-dark h2 { color: #F5EFE6; }
+  .card-dark .muted { color: #CBD2DC; }
+  .card-dark .section-kicker { color: #E5BC73; }
+  .quote-bridge {
+    border-left: 3px solid #E5BC73;
+    background: rgba(255,255,255,0.04);
+    padding: 12px 16px;
+    border-radius: 0 10px 10px 0;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 15px;
+    color: #F5EFE6;
+    margin: 14px 0 18px;
+  }
+  .app-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+    margin: 14px 0 20px;
+  }
+  .app-feat {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(229,188,115,0.20);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: #D7DCE5;
+  }
+  .app-feat strong { display: block; color: #E5BC73; margin-bottom: 3px; font-size: 13.5px; }
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+  .tier-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tier-card.combo {
+    background: linear-gradient(160deg, rgba(212,163,89,0.15) 0%, rgba(14,16,20,0.4) 100%);
+    border: 1.5px solid #E5BC73;
+  }
+  .tier-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+    background: rgba(229,188,115,0.16);
+    color: #E5BC73;
+  }
+  .tier-card.combo .tier-badge {
+    background: #E5BC73;
+    color: #0E1014;
+  }
+  .tier-card h3 { font-family: Georgia, serif; font-size: 19px; color: #F5EFE6; margin-bottom: 6px; }
+  .tier-card p { font-size: 13.5px; color: #CBD2DC; margin-bottom: 14px; }
+  .tier-price { display: flex; align-items: baseline; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tier-old { text-decoration: line-through; color: #94A3B8; font-size: 15px; }
+  .tier-now { font-size: 32px; font-weight: 800; color: #E5BC73; line-height: 1; }
+  .tier-sub { font-size: 12px; color: #CBD2DC; }
+  .btn-outline-gold {
+    background: transparent;
+    color: #E5BC73;
+    border: 1.5px solid rgba(229,188,115,0.65);
+    margin-top: 8px;
+  }
+  .btn-outline-gold:hover { background: rgba(229,188,115,0.12); }
+</style>
+</head>
+<body>
+
+<div class="hero-band">
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">🏛️ BÓVEDA DE CRITERIO</div>
+      <nav class="socials">
+        <a href="#app-flujo">App Flujo VE</a>
+        <a href="https://www.youtube.com/@BóvedadeCriterio" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.tiktok.com/@bovedadecriterio" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="badge">Edición Universal · Hispanoamérica · EE. UU. · España</div>
+      <h1>Ordena tu dinero con <span>criterio</span> y diseña tu <span>2027</span>.</h1>
+      <p class="lead">
+        Descarga <strong>100% gratis</strong> nuestras 2 guías prácticas y la <strong>Plantilla Excel editable de las 3 Bóvedas + Plan Anual 2027</strong> (adaptable a USD y a la moneda local de tu país), sin registro y sin guardar ninguno de tus datos.
+      </p>
+    </section>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- BLOQUE 1: TRES RECURSOS GRATUITOS -->
+  <section class="card" id="gratis">
+    <div class="section-kicker">Nivel 0 · Recursos Gratuitos ($0) · Sin registro</div>
+    <h2>Tus 3 Recursos Gratuitos de Inicio</h2>
+    <p class="muted">Sin correo, sin trucos y <strong>100% privados</strong>: descarga directo a tu equipo o Google Sheets. Nosotros no guardamos ninguno de tus datos.</p>
+
+    <div class="free-grid">
+      <div class="free-box">
+        <div>
+          <span class="tag-new">✨ EXCEL GRATIS</span>
+          <h3>Plantilla Las 3 Bóvedas + Plan 2027</h3>
+          <p>Excel / Google Sheets bimoneda (USD + Bs. BCV u otra moneda): Diagnóstico, Registro, Balance Neto y Seguimiento 12 Meses 2027.</p>
+        </div>
+        <a class="btn btn-gold btn-block" href="./01_Plantilla_Las_3_Bovedas_Universal_2027.xlsx" download>
+          📊 Descargar Excel Gratis
+        </a>
+      </div>
+
+      <div class="free-box">
+        <div>
+          <span class="tag-new">GUÍA BASE · PDF</span>
+          <h3>El Mapa Patrimonial (PDF)</h3>
+          <p>Los 4 indicadores esenciales de tu salud financiera, el orden práctico de los 10 libros fundamentales de riqueza y el esquema de las 3 Bóvedas.</p>
+        </div>
+        <a class="btn btn-dark btn-block" href="./El_Mapa_Patrimonial_Boveda_de_Criterio.pdf" download>
+          🎁 Descargar Mapa Patrimonial
+        </a>
+      </div>
+
+      <div class="free-box">
+        <div>
+          <span class="tag-new">REGALO FIN DE AÑO · PDF</span>
+          <h3>Plan Financiero 2027 en 15 Minutos</h3>
+          <p>Hoja práctica de cierre 2026, mapa por trimestres (Q1–Q4) y tus 3 metas cuantificables para arrancar el año con orden y paz mental.</p>
+        </div>
+        <a class="btn btn-dark btn-block" href="./Plan_Financiero_2027_Boveda_de_Criterio.pdf" download>
+          🗓️ Descargar Plan 2027 Gratis
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 2: OFERTA UNIVERSAL KIT DE EJECUCIÓN 2027 -->
+  <section class="card featured" id="kit">
+    <div class="section-kicker">Nivel 1 · Oferta de Lanzamiento Edición 2027</div>
+    <h2>Kit de Ejecución Universal: Criterio + Protocolo 2027</h2>
+    <p class="muted">
+      Pasa de la hoja de cálculo a la disciplina real todo el año. Sin suscripciones mensuales: pago único, descarga inmediata y uso de por vida.
+    </p>
+
+    <div class="univ-strip">
+      🌎 <strong>Compatible con cualquier país:</strong> complementa tu <strong>Plantilla Excel gratuita de las 3 Bóvedas</strong> con las 3 guías ejecutables en PDF imprimible para blindar tus decisiones en 2027.
+    </div>
+
+    <div class="grid-items">
+      <div class="item">
+        <h3>1. Diario de Criterio Financiero (PDF)</h3>
+        <p>Protocolo imprimible de 5 filtros (regla de 72 horas) + bitácora trimestral para frenar compras impulsivas y evaluar inversiones con calma.</p>
+      </div>
+      <div class="item">
+        <h3>2. Protocolo de 30 Días + Checklist 10 Libros</h3>
+        <p>Plan semana a semana para cortar fugas silenciosas, armar tu fondo de emergencia y aplicar 1 acción real por cada libro clásico.</p>
+      </div>
+      <div class="item">
+        <h3>3. Bono: Política Personal de Inversión (1 Página)</h3>
+        <p>Tu contrato escrito con tus reglas de ahorro, margen de error y lista negra para blindarte ante la euforia o el pánico.</p>
+      </div>
+      <div class="item">
+        <h3>4. Respaldo Universal Excel "3 Bóvedas 2027"</h3>
+        <p>Copia completa incluida en tu carpeta privada junto a las 3 guías PDF, lista para usar en Excel o Google Sheets en modo bimoneda.</p>
+      </div>
+    </div>
+
+    <div class="price-box">
+      <span class="price-old">$4.99 USD</span>
+      <span class="price-now">$3.99 USD</span>
+      <span class="price-note">Pago único · Acceso inmediato · Edición Especial Lanzamiento 2027.</span>
+    </div>
+
+    <div class="section-kicker">1. Selecciona tu ubicación:</div>
+    <div class="region-tabs" id="regionTabs">
+      <button type="button" class="rtab active" data-region="intl">🌎 Internacional (LATAM · EE. UU. · España)</button>
+      <button type="button" class="rtab" data-region="ve">🇻🇪 Venezuela</button>
+    </div>
+
+    <div class="section-kicker" style="margin-top:10px;">2. Elige tu método de pago:</div>
+    <div class="pay-methods" id="payMethods"></div>
+
+    <a id="waBuyBtn" class="btn btn-gold btn-block" href="#" target="_blank" rel="noopener">
+      🏛️ Adquirir Kit Universal 2027 ($3.99) por WhatsApp
+    </a>
+
+    <p class="guarantee">
+      <strong>Garantía Bóveda de Criterio (7 días):</strong> si descargas el Kit y sientes que no te aporta claridad práctica inmediata, nos escribes dentro de los 7 días y devolvemos tu pago sin complicaciones.
+    </p>
+  </section>
+
+  <!-- BLOQUE 2B: NIVEL 2 · APP VIVA BÓVEDA FLUJO VE + COMBO ESTRELLA -->
+  <section class="card card-dark" id="app-flujo">
+    <div class="section-kicker">Nivel 2 · App Web Interactiva · 🇻🇪 Especial Venezuela ($ USD / Bs. BCV)</div>
+    <h2>Bóveda Flujo VE: tus 3 Bóvedas vivas desde el celular en 3 segundos</h2>
+    <p class="muted">
+      ¿Manejas finanzas en Venezuela entre Bolívares y Dólares y no quieres abrir Excel todos los días? Conoce nuestra app oficial complementaria — con prueba gratuita en tu navegador y modo Cloud Pro para sincronizar PC y celular.
+    </p>
+
+    <div class="quote-bridge">
+      “El Mapa Patrimonial y la plantilla Excel (gratis) te dan claridad, el Kit 2027 ($3.99) te blinda el criterio todo el año, y Bóveda Flujo VE te controla tus bancos, tu tasa BCV y tus 3 Bóvedas en 3 segundos desde el celular.”
+    </div>
+
+    <div class="app-features">
+      <div class="app-feat">
+        <strong>Tasa BCV en vivo + congelada</strong>
+        Consulta automática diaria del BCV y opción de tasa puntual (P2P/Paralelo) por operación.
+      </div>
+      <div class="app-feat">
+        <strong>Saldos reales por banco</strong>
+        Banesco, Mercantil, BDV, Pago Móvil, Zelle, Binance USDT, Zinli, Wally y efectivo al instante.
+      </div>
+      <div class="app-feat">
+        <strong>Sistema Vivo de las 3 Bóvedas</strong>
+        Porcentaje real por bóveda, tasa de ahorro mensual y tus Meses de Oxígeno Financiero.
+      </div>
+      <div class="app-feat">
+        <strong>Registro en 3 segundos</strong>
+        Atajos en iPhone y Android en lenguaje natural (ej. “pan 2$ banesco”) + exportación a Excel.
+      </div>
+    </div>
+
+    <div class="tier-grid">
+      <div class="tier-card">
+        <div>
+          <span class="tier-badge">Cupos Fundadores · Pago Único</span>
+          <h3>Bóveda Flujo VE · Cloud Pro</h3>
+          <p>Cuenta privada sincronizada entre tu PC y celular, respaldo en la nube y atajo móvil directo sin configurar hojas de cálculo.</p>
+        </div>
+        <div>
+          <div class="tier-price">
+            <span class="tier-old">$19.99</span>
+            <span class="tier-now">$9.99</span>
+            <span class="tier-sub">USD · pago único</span>
+          </div>
+          <a id="waAppBtn" class="btn btn-gold btn-block" href="#" target="_blank" rel="noopener">
+            Activar App Cloud Pro ($9.99) por WhatsApp
+          </a>
+          <a class="btn btn-outline-gold btn-block" href="https://boveda-flujo-ve.netlify.app/" target="_blank" rel="noopener">
+            Abrir y Probar App Gratis (Modo Local) →
+          </a>
+        </div>
+      </div>
+
+      <div class="tier-card combo">
+        <div>
+          <span class="tier-badge">⭐ Combo Estrella · Ahorras $10.99</span>
+          <h3>Bóveda Completa (App VIP + Kit 2027)</h3>
+          <p>Llévate la <strong>App Bóveda Flujo VE Cloud Pro</strong> para tu día a día + todo el <strong>Kit Universal Excel 2027 y sus 3 Guías PDF</strong> para tu estrategia anual.</p>
+        </div>
+        <div>
+          <div class="tier-price">
+            <span class="tier-old">$23.98</span>
+            <span class="tier-now">$12.99</span>
+            <span class="tier-sub">USD · pago único Fundadores</span>
+          </div>
+          <a id="waComboBtn" class="btn btn-gold btn-block" href="#" target="_blank" rel="noopener">
+            Adquirir Combo Estrella ($12.99) por WhatsApp
+          </a>
+          <a class="btn btn-outline-gold btn-block" href="https://boveda-flujo-ve.netlify.app/" target="_blank" rel="noopener">
+            Ver la App en Vivo →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BLOQUE 3: ENTREGA -->
+  <section class="card">
+    <div class="section-kicker">Entrega Rápida y Transparente</div>
+    <h2>¿Cómo recibes tu Kit en menos de 2 minutos?</h2>
+    <div class="steps">
+      <div class="step"><strong>01 · ELIGE TU MÉTODO</strong>Selecciona tu país y método preferido (Binance Pay, Zinli o Pago Móvil BCV en Venezuela).</div>
+      <div class="step"><strong>02 · ENVÍA TU MENSAJE</strong>Se abrirá nuestro WhatsApp oficial con tu pedido listo para recibir los datos exactos.</div>
+      <div class="step"><strong>03 · RECIBE TU CARPETA</strong>Validado tu pago, recibes el enlace privado de descarga con las 4 herramientas al instante.</div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Aviso Legal y Descargo de Responsabilidad Educativa:</strong> Todo el contenido y las herramientas de <em>Bóveda de Criterio</em> (@bovedadecriterio) tienen fines exclusivamente educativos, informativos y de organización financiera personal. No constituyen asesoría financiera, bursátil, fiscal ni legal personalizada, ni representan recomendación de compra o venta de activos. Las guías y checklists inspirados en libros clásicos son obras educativas originales e independientes.</p>
+    <p style="margin-top:8px;"><strong>Condiciones Comerciales:</strong> Producto 100% digital con garantía de satisfacción de 7 días calendario. Para pagos realizados en Bolívares dentro de Venezuela, el monto se calcula estrictamente a la tasa oficial publicada por el Banco Central de Venezuela (BCV) vigente al momento de la transacción.</p>
+  </div>
+</footer>
+
+<script>
+  // CONFIGURACIÓN: WhatsApp Business oficial de Bóveda de Criterio (código país + número sin + ni espacios)
+  const WHATSAPP_NUMBER = "584220602840";
+
+  const METHODS_BY_REGION = {
+    intl: [
+      { label: "🟡 Binance Pay (USDT)", value: "Binance Pay (USDT - Internacional)" },
+      { label: "🟣 Zinli (USD)", value: "Zinli (USD - Internacional)" }
+    ],
+    ve: [
+      { label: "🇻🇪 Pago Móvil (Bs a tasa BCV)", value: "Pago Móvil (Bs a tasa oficial BCV - Venezuela)" },
+      { label: "🟡 Binance Pay (USDT)", value: "Binance Pay (USDT - Venezuela)" },
+      { label: "🟣 Zinli (USD)", value: "Zinli (USD - Venezuela)" }
+    ]
+  };
+
+  let currentRegion = "intl";
+  let selectedMethod = METHODS_BY_REGION.intl[0].value;
+  const methodsEl = document.getElementById("payMethods");
+  const buyBtn = document.getElementById("waBuyBtn");
+  const appBtn = document.getElementById("waAppBtn");
+  const comboBtn = document.getElementById("waComboBtn");
+
+  function updateLink() {
+    const msgKit = `Hola Bóveda de Criterio, quiero adquirir el *Kit de Ejecución Universal: Las 3 Bóvedas + Plan 2027 ($3.99)*. Método de pago: ${selectedMethod}.`;
+    buyBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgKit)}`;
+
+    const msgApp = `Hola Bóveda de Criterio, quiero activar la app *Bóveda Flujo VE Cloud Pro ($9.99 pago único Fundadores)*. Método de pago: ${selectedMethod}.`;
+    appBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgApp)}`;
+
+    const msgCombo = `Hola Bóveda de Criterio, quiero el *Combo Estrella: Bóveda Completa (App Cloud Pro + Kit Universal 2027) por $12.99*. Método de pago: ${selectedMethod}.`;
+    comboBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msgCombo)}`;
+  }
+
+  function renderMethods() {
+    const list = METHODS_BY_REGION[currentRegion];
+    selectedMethod = list[0].value;
+    methodsEl.innerHTML = "";
+    list.forEach((m, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "pay-pill" + (idx === 0 ? " active" : "");
+      b.textContent = m.label;
+      b.onclick = () => {
+        methodsEl.querySelectorAll(".pay-pill").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        selectedMethod = m.value;
+        updateLink();
+      };
+      methodsEl.appendChild(b);
+    });
+    updateLink();
+  }
+
+  document.querySelectorAll(".rtab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".rtab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      currentRegion = tab.dataset.region;
+      renderMethods();
+    });
+  });
+
+  renderMethods();
+</script>
+
+</body>
+</html>
